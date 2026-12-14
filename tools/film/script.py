@@ -43,3 +43,10 @@ SCENES = [
 ]
 INTRO_SECONDS = 4.6
 OUTRO_SECONDS = 6.4
+
+
+# The music under the film (music.py). How far below the voice it sits while
+# somebody is speaking, and how far it comes up in the pauses, in decibels.
+MUSIC = True
+MUSIC_UNDER_VOICE_DB = 18.0
+MUSIC_LIFT_DB = 9.0

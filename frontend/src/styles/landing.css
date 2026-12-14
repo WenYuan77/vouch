@@ -743,6 +743,13 @@
   height: 100%;
   object-fit: cover;
 }
+/* The film is never cropped. In the page its frame has the film's own shape, so
+   this changes nothing there; in full screen, on a display that is not 16:9, the
+   whole picture shows with bars instead of losing its edges. */
+.film__frame video {
+  object-fit: contain;
+  background: #000;
+}
 .film__poster {
   position: relative;
 }

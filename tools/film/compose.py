@@ -8,6 +8,7 @@ import imageio_ffmpeg
 import numpy as np
 
 import geom as g
+import music
 import script
 
 HERE = Path(__file__).resolve().parent
@@ -248,10 +249,46 @@ for at, name in narration:
     track[start : start + len(clip)] += clip[: len(track) - start]
 peak = np.abs(track).max()
 track = np.clip(track / peak * 0.89, -1, 1)
+# The voice was recorded at 24 kHz and the music is made at 48: double the voice's
+# rate by padding its spectrum, which adds samples and no sound.
+said = (np.fft.irfft(np.fft.rfft(track), 2 * len(track)) * 2).astype(np.float32)
+MIX_RATE = music.RATE
+
+
+def level(x: np.ndarray) -> float:
+    return float(20 * np.log10(np.sqrt(np.mean(np.square(x, dtype=np.float64))) + 1e-12))
+
+
+def smooth(x: np.ndarray, seconds: float) -> np.ndarray:
+    """A running mean over `seconds`, the same length as `x`."""
+    n = int(seconds * MIX_RATE)
+    total = np.cumsum(np.concatenate([np.zeros(n // 2 + 1), x, np.zeros(n - n // 2)]))
+    return (total[n:] - total[:-n])[: len(x)] / n
+
+
+# Where somebody is speaking: loud enough over 40 ms, widened so the music has
+# stepped back before the first word and waits a moment after the last.
+speaking = (np.sqrt(smooth(said.astype(np.float64) ** 2, 0.04)) > 0.012).astype(np.float64)
+speaking = np.minimum(1.0, smooth(speaking, 0.7) * 6)          # hold: any speech within 0.35 s
+ducked = smooth(smooth(speaking, 0.45), 0.45)                   # and no sudden moves
+voice_db = level(said[speaking > 0.5])
+bed = music.score(len(said) / MIX_RATE, outro_at) if script.MUSIC else np.zeros((len(said), 2), np.float32)
+bed = bed[: len(said)]
+if script.MUSIC:
+    # Under speech the music sits MUSIC_UNDER_VOICE_DB below the voice; in the
+    # pauses it comes up by MUSIC_LIFT_DB.
+    gap_db = voice_db - script.MUSIC_UNDER_VOICE_DB + script.MUSIC_LIFT_DB
+    bed = bed * 10 ** ((gap_db - level(bed)) / 20)
+    bed = bed * (10 ** (-script.MUSIC_LIFT_DB * ducked / 20))[:, None].astype(np.float32)
+    quiet = ducked < 0.05
+    print(f"sound: voice {voice_db:.1f} dB; music {level(bed[speaking > 0.5]):.1f} dB under speech, "
+          f"{level(bed[quiet]):.1f} dB in the {quiet.sum() / MIX_RATE:.0f} s without speech")
+mixed = said[:, None] + bed
+mixed = np.clip(mixed / max(1.0, np.abs(mixed).max() / 0.95), -1, 1)
 sound = OUT.with_suffix(".wav")
 with wave.open(str(sound), "wb") as w:
-    w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
-    w.writeframes((track * 32767).astype("<i2").tobytes())
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(MIX_RATE)
+    w.writeframes((mixed * 32767).astype("<i2").tobytes())
 
 if PREVIEW:
     (HERE / "preview").mkdir(exist_ok=True)
@@ -270,10 +307,23 @@ for arg in sys.argv:
         sys.exit(0)
 
 ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+# One fixed gain brings the whole soundtrack to -16 LUFS, with a limiter for the
+# few peaks that would pass the ceiling. A loudness filter that adapts as it goes
+# would turn the music up in every pause and undo the balance set above.
+measured = subprocess.run([ffmpeg, "-hide_banner", "-i", str(sound), "-af", "loudnorm=print_format=json", "-f", "null", "-"],
+                          capture_output=True, text=True).stderr
+loudness = float(json.loads(measured[measured.rindex("{") : measured.rindex("}") + 1])["input_i"])
+gain = -16.0 - loudness
+print(f"sound: measured {loudness:.1f} LUFS, gain {gain:+.1f} dB")
+if "--sound-only" in sys.argv:
+    subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(sound), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false",
+                    "-ar", "48000", str(OUT.with_suffix(".mix.wav"))], check=True)
+    print("wrote", OUT.with_suffix(".mix.wav"))
+    sys.exit(0)
 encoder = subprocess.Popen(
     [ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{g.OUT_W}x{g.OUT_H}", "-r", str(FPS), "-i", "-",
      "-i", str(sound), "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS),
-     "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", "-shortest", str(OUT)],
+     "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-shortest", str(OUT)],
     stdin=subprocess.PIPE,
 )
 total_frames = int(TOTAL * FPS)

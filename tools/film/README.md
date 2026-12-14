@@ -29,7 +29,8 @@ uv run --with opencv-python-headless --with imageio-ffmpeg --with numpy \
 | `record.py` | Drives the extension on real stores and records the page and the panel separately, with one clock |
 | `tts.py` | Text to speech, then speech back to text as a check |
 | `assets.py` | Everything that is not footage, rendered from HTML with the site's fonts |
-| `compose.py` | Lays footage, window, cursor and captions together and mixes the narration |
+| `music.py` | The music, synthesised in code: held chords, an electric-piano figure and a low root note. `python music.py out.wav` writes it alone |
+| `compose.py` | Lays footage, window, cursor and captions together, and mixes the narration over the music, which steps back while somebody is speaking |
 | `voice/` | The narration clips used in the published film |
 
 Takes are large and are not kept in the repository. The stores in a take are real, so a new take shows whatever those stores sell that day, and the answer that has a claim removed does not happen on every run: `record.py` asks that question up to five times and keeps the first run where it does.
