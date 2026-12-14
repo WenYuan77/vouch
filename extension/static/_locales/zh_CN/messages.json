@@ -1,0 +1,7 @@
+{
+  "name": { "message": "Vouch：有凭有据的 AI 导购" },
+  "description": {
+    "message": "在你正在逛的 Shopify 店铺里直接提问。回答里的每个价格、尺码和政策，都会先和店铺的商品目录核对。"
+  },
+  "action": { "message": "向 Vouch 询问这家店" }
+}

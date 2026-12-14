@@ -1,0 +1,7 @@
+{
+  "name": { "message": "Vouch: a shopping assistant that shows its receipts" },
+  "description": {
+    "message": "Ask about the Shopify store you're on. Every price, size and policy in the answer is checked against the store's catalog first."
+  },
+  "action": { "message": "Ask Vouch about this store" }
+}

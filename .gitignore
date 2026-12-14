@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.nodeenv/
+.nodeenv
+frontend/dist/
+dist-extension/
+
+# Local state and secrets
+.env
+*.db
+*.db-shm
+*.db-wal
+
+# Dated eval runs hold full transcripts; only the *-latest.json summaries are published.
+backend/evals/results/*-20*.json
+
+.DS_Store
+
+# Packaged extension builds
+/dist/
+
+# Film: raw takes and rendered pieces (large, and re-creatable)
+/tools/film/takes/
+/tools/film/assets/
+/tools/film/preview/
+/tools/film/stills/
+/tools/film/*.mp4
+/tools/film/*.wav

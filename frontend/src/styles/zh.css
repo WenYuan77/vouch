@@ -1,0 +1,62 @@
+/* Adjustments for Chinese. The Latin design leans on small uppercase mono
+   labels and tight display tracking; Chinese characters need more size and air. */
+
+:root:lang(zh) .eyebrow,
+:root:lang(zh) .label,
+:root:lang(zh) .paper__title,
+:root:lang(zh) .paper__label,
+:root:lang(zh) .demo figcaption,
+:root:lang(zh) .film figcaption,
+:root:lang(zh) .case__kind {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+:root:lang(zh) .stamp,
+:root:lang(zh) .claim__kind,
+:root:lang(zh) .grade__pass,
+:root:lang(zh) .case__status,
+:root:lang(zh) .case__by {
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+}
+:root:lang(zh) .paper__no,
+:root:lang(zh) .paper__meta,
+:root:lang(zh) .paper__lines,
+:root:lang(zh) .paper__foot,
+:root:lang(zh) .claim__source,
+:root:lang(zh) .bstep__detail,
+:root:lang(zh) .hero__note,
+:root:lang(zh) .cart__note {
+  font-size: 12px;
+}
+
+/* Display type: no negative tracking, and room between lines of full-height glyphs. */
+:root:lang(zh) .hero__title,
+:root:lang(zh) .how__title,
+:root:lang(zh) .h2,
+:root:lang(zh) .paper__headline,
+:root:lang(zh) .shead__name,
+:root:lang(zh) .empty__title,
+:root:lang(zh) .how__block h2 {
+  letter-spacing: 0;
+}
+:root:lang(zh) .hero__title {
+  line-height: 1.18;
+  font-size: clamp(36px, 4.6vw, 58px);
+}
+:root:lang(zh) .how__title {
+  line-height: 1.24;
+  font-size: clamp(30px, 3.8vw, 46px);
+}
+:root:lang(zh) .h2 {
+  line-height: 1.25;
+}
+:root:lang(zh) .paper__headline {
+  font-size: 18px;
+  line-height: 1.4;
+}
+/* Slanted Chinese is synthesised and reads badly: the accent stays upright. */
+:root:lang(zh) .hero__title em {
+  font-style: normal;
+}

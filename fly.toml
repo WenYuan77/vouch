@@ -1,0 +1,46 @@
+# Fly.io deployment. One always-on machine with a small volume for SQLite.
+#
+#   fly launch --no-deploy --copy-config      # choose your own unique app name
+#   fly volumes create vouch_data --size 1
+#   fly secrets set OPENAI_API_KEY=... VOUCH_IP_HASH_SALT=$(openssl rand -hex 16)
+#   fly deploy
+#
+# Use ANTHROPIC_API_KEY instead of (or as well as) OPENAI_API_KEY to run on Claude.
+
+app = "getvouch"
+primary_region = "sjc"
+
+# The site's public address. The browser extension is built to talk to it, so
+# keep it in step with the app name above (or with your own domain).
+[build.args]
+  VOUCH_SITE_URL = "https://getvouch.fly.dev"
+  # VOUCH_CHROME_STORE_URL = "https://chromewebstore.google.com/detail/..."
+
+[env]
+  VOUCH_DB_PATH = "/data/vouch.db"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Rate limits, build jobs and the budget guard live in process memory and the
+  # database is SQLite, so this app runs as exactly one machine. Keeping it on
+  # means a visitor arriving from a link never waits on a cold start.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "40s"
+
+[[mounts]]
+  source = "vouch_data"
+  destination = "/data"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "1gb"

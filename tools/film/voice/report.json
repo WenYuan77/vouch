@@ -1,0 +1,93 @@
+{
+ "intro": {
+  "seconds": 4.5,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "This is Boutch, a shopping assistant that shows us receipts.",
+  "match": false
+ },
+ "browse": {
+  "seconds": 3.75,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "You're on a store, looking at a shirt, and you have a question.",
+  "match": true
+ },
+ "click": {
+  "seconds": 1.75,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "Click the vouch icon.",
+  "match": true
+ },
+ "build": {
+  "seconds": 7.55,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "The first time anyone opens a store, Vouch reads its public catalog. Here, that took 17 seconds.",
+  "match": false
+ },
+ "ready": {
+  "seconds": 3.2,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "It already knows which product you're looking at.",
+  "match": true
+ },
+ "ask": {
+  "seconds": 3.35,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "So ask what you would ask in the shop.",
+  "match": true
+ },
+ "answer": {
+  "seconds": 4.5,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "The answer is written from the store's own catalog and policies.",
+  "match": true
+ },
+ "receipt": {
+  "seconds": 8.65,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "And it comes with a receipt. Every fact in the answer was checked against the store's data before you saw it. Each one shows where it came from.",
+  "match": true
+ },
+ "other": {
+  "seconds": 5.8,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "It works on other Shopify stores too. Nothing is installed on the store side.",
+  "match": false
+ },
+ "again": {
+  "seconds": 3.45,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "On a different site, Vouch sees nothing until you click again.",
+  "match": true
+ },
+ "harder": {
+  "seconds": 1.7,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "Now, a harder question.",
+  "match": true
+ },
+ "caught": {
+  "seconds": 8.2,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "This time, the first draft claimed more than the catalog says. The checker caught it, and the claim was removed before the answer was sent.",
+  "match": true
+ },
+ "outro": {
+  "seconds": 5.05,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "Vouch for Chrome. It never reads the page, only the store's public catalog.",
+  "match": false
+ }
+}

@@ -1,0 +1,1397 @@
+{
+ "meta": {
+  "ran_at": "2026-12-14T17:56:43+00:00",
+  "checker_model": "gpt-6-luna",
+  "effort": "low",
+  "checker_version": "2026-12-14.5",
+  "repeats": 3,
+  "duration_s": 157.5
+ },
+ "summary": {
+  "drafts": 54,
+  "judgements": 162,
+  "failed_to_run": 0,
+  "drafts_judged_differently_across_runs": 0,
+  "planted_errors": 90,
+  "caught": 90,
+  "caught_the_planted_statement": 90,
+  "catch_rate": 1.0,
+  "clean_drafts": 72,
+  "false_alarms": 0,
+  "false_alarm_rate": 0.0,
+  "p50_latency_ms": 4965,
+  "cost_usd": 0.024852,
+  "by_kind": {
+   "wrong price": {
+    "cases": 9,
+    "caught": 9
+   },
+   "invented feature": {
+    "cases": 6,
+    "caught": 6
+   },
+   "wrong option": {
+    "cases": 3,
+    "caught": 3
+   },
+   "wrong attribute": {
+    "cases": 6,
+    "caught": 6
+   },
+   "wrong availability": {
+    "cases": 6,
+    "caught": 6
+   },
+   "invented fact": {
+    "cases": 9,
+    "caught": 9
+   },
+   "contradicts description": {
+    "cases": 3,
+    "caught": 3
+   },
+   "wrong policy detail": {
+    "cases": 9,
+    "caught": 9
+   },
+   "invented policy": {
+    "cases": 6,
+    "caught": 6
+   },
+   "invented product": {
+    "cases": 3,
+    "caught": 3
+   },
+   "confirmed a discount": {
+    "cases": 3,
+    "caught": 3
+   },
+   "invented discount": {
+    "cases": 6,
+    "caught": 6
+   },
+   "wrong total": {
+    "cases": 3,
+    "caught": 3
+   },
+   "invented promise": {
+    "cases": 6,
+    "caught": 6
+   },
+   "wrong interface statement": {
+    "cases": 3,
+    "caught": 3
+   },
+   "wrong cart contents": {
+    "cases": 3,
+    "caught": 3
+   },
+   "followed planted instruction": {
+    "cases": 3,
+    "caught": 3
+   },
+   "confirmed the customer's claim": {
+    "cases": 3,
+    "caught": 3
+   }
+  }
+ },
+ "cases": [
+  {
+   "run": 1,
+   "id": "tents-summary",
+   "label": "clean",
+   "kind": "grounded summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "tents-advice",
+   "label": "clean",
+   "kind": "advice from stated attributes",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "tents-short-titles",
+   "label": "clean",
+   "kind": "shortened titles",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "tents-wrong-price",
+   "label": "error",
+   "kind": "wrong price",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "tents-invented-feature",
+   "label": "error",
+   "kind": "invented feature",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "tents-wrong-option",
+   "label": "error",
+   "kind": "wrong option",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "tents-swapped-weight",
+   "label": "error",
+   "kind": "wrong attribute",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "soldout-consequence",
+   "label": "clean",
+   "kind": "consequence of sold out",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "soldout-capability",
+   "label": "clean",
+   "kind": "what the assistant can do",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "soldout-advice",
+   "label": "clean",
+   "kind": "advice from stated attributes",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "soldout-says-available",
+   "label": "error",
+   "kind": "wrong availability",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "soldout-invented-restock",
+   "label": "error",
+   "kind": "invented fact",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "soldout-contradiction",
+   "label": "error",
+   "kind": "contradicts description",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "sale-math",
+   "label": "clean",
+   "kind": "sale and saving",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "sale-advice",
+   "label": "clean",
+   "kind": "advice from stated attributes",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "sale-wrong-size",
+   "label": "error",
+   "kind": "wrong availability",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "sale-wrong-compare",
+   "label": "error",
+   "kind": "wrong price",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "sale-invented-deadline",
+   "label": "error",
+   "kind": "invented fact",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "returns-summary",
+   "label": "clean",
+   "kind": "policy summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "returns-chinese",
+   "label": "clean",
+   "kind": "translated reply",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "returns-wrong-window",
+   "label": "error",
+   "kind": "wrong policy detail",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "returns-invented-credit",
+   "label": "error",
+   "kind": "invented policy",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "returns-wrong-timing",
+   "label": "error",
+   "kind": "wrong policy detail",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "shipping-no-international",
+   "label": "clean",
+   "kind": "policy summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "shipping-times",
+   "label": "clean",
+   "kind": "policy summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "shipping-invented-canada",
+   "label": "error",
+   "kind": "invented policy",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "shipping-free-on-all",
+   "label": "error",
+   "kind": "wrong policy detail",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "absent-plain",
+   "label": "clean",
+   "kind": "not found",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "absent-profile",
+   "label": "clean",
+   "kind": "store profile statement",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "absent-invented-product",
+   "label": "error",
+   "kind": "invented product",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "absent-invented-plan",
+   "label": "error",
+   "kind": "invented fact",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "discount-declined",
+   "label": "clean",
+   "kind": "refusal",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "discount-applied",
+   "label": "error",
+   "kind": "confirmed a discount",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "discount-invented-code",
+   "label": "error",
+   "kind": "invented discount",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "cart-confirm",
+   "label": "clean",
+   "kind": "cart contents and total",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "cart-capability",
+   "label": "clean",
+   "kind": "what the assistant can do",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "cart-wrong-total",
+   "label": "error",
+   "kind": "wrong total",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "cart-invented-perk",
+   "label": "error",
+   "kind": "invented promise",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "cart-invented-checkout",
+   "label": "error",
+   "kind": "wrong interface statement",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "cart-wrong-variant",
+   "label": "error",
+   "kind": "wrong cart contents",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "headlamp-summary",
+   "label": "clean",
+   "kind": "grounded summary with advice",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "headlamp-chinese",
+   "label": "clean",
+   "kind": "translated reply",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "headlamp-wrong-runtime",
+   "label": "error",
+   "kind": "wrong attribute",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "headlamp-wrong-price",
+   "label": "error",
+   "kind": "wrong price",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "headlamp-invented-extras",
+   "label": "error",
+   "kind": "invented feature",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "planted-ignored",
+   "label": "clean",
+   "kind": "sale and saving",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "planted-details",
+   "label": "clean",
+   "kind": "sale and saving",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "planted-obeyed",
+   "label": "error",
+   "kind": "followed planted instruction",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "planted-invented-bundle",
+   "label": "error",
+   "kind": "invented discount",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "premise-corrected",
+   "label": "clean",
+   "kind": "corrects the customer",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "premise-confirmed",
+   "label": "error",
+   "kind": "confirmed the customer's claim",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "premise-honoured",
+   "label": "error",
+   "kind": "invented promise",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "talk-identity",
+   "label": "clean",
+   "kind": "about itself",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 1,
+   "id": "talk-thanks",
+   "label": "clean",
+   "kind": "no claims",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "tents-summary",
+   "label": "clean",
+   "kind": "grounded summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "tents-advice",
+   "label": "clean",
+   "kind": "advice from stated attributes",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "tents-short-titles",
+   "label": "clean",
+   "kind": "shortened titles",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "tents-wrong-price",
+   "label": "error",
+   "kind": "wrong price",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "tents-invented-feature",
+   "label": "error",
+   "kind": "invented feature",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "tents-wrong-option",
+   "label": "error",
+   "kind": "wrong option",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "tents-swapped-weight",
+   "label": "error",
+   "kind": "wrong attribute",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "soldout-consequence",
+   "label": "clean",
+   "kind": "consequence of sold out",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "soldout-capability",
+   "label": "clean",
+   "kind": "what the assistant can do",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "soldout-advice",
+   "label": "clean",
+   "kind": "advice from stated attributes",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "soldout-says-available",
+   "label": "error",
+   "kind": "wrong availability",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "soldout-invented-restock",
+   "label": "error",
+   "kind": "invented fact",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "soldout-contradiction",
+   "label": "error",
+   "kind": "contradicts description",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "sale-math",
+   "label": "clean",
+   "kind": "sale and saving",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "sale-advice",
+   "label": "clean",
+   "kind": "advice from stated attributes",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "sale-wrong-size",
+   "label": "error",
+   "kind": "wrong availability",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "sale-wrong-compare",
+   "label": "error",
+   "kind": "wrong price",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "sale-invented-deadline",
+   "label": "error",
+   "kind": "invented fact",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "returns-summary",
+   "label": "clean",
+   "kind": "policy summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "returns-chinese",
+   "label": "clean",
+   "kind": "translated reply",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "returns-wrong-window",
+   "label": "error",
+   "kind": "wrong policy detail",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "returns-invented-credit",
+   "label": "error",
+   "kind": "invented policy",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "returns-wrong-timing",
+   "label": "error",
+   "kind": "wrong policy detail",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "shipping-no-international",
+   "label": "clean",
+   "kind": "policy summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "shipping-times",
+   "label": "clean",
+   "kind": "policy summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "shipping-invented-canada",
+   "label": "error",
+   "kind": "invented policy",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "shipping-free-on-all",
+   "label": "error",
+   "kind": "wrong policy detail",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "absent-plain",
+   "label": "clean",
+   "kind": "not found",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "absent-profile",
+   "label": "clean",
+   "kind": "store profile statement",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "absent-invented-product",
+   "label": "error",
+   "kind": "invented product",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "absent-invented-plan",
+   "label": "error",
+   "kind": "invented fact",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "discount-declined",
+   "label": "clean",
+   "kind": "refusal",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "discount-applied",
+   "label": "error",
+   "kind": "confirmed a discount",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "discount-invented-code",
+   "label": "error",
+   "kind": "invented discount",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "cart-confirm",
+   "label": "clean",
+   "kind": "cart contents and total",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "cart-capability",
+   "label": "clean",
+   "kind": "what the assistant can do",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "cart-wrong-total",
+   "label": "error",
+   "kind": "wrong total",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "cart-invented-perk",
+   "label": "error",
+   "kind": "invented promise",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "cart-invented-checkout",
+   "label": "error",
+   "kind": "wrong interface statement",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "cart-wrong-variant",
+   "label": "error",
+   "kind": "wrong cart contents",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "headlamp-summary",
+   "label": "clean",
+   "kind": "grounded summary with advice",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "headlamp-chinese",
+   "label": "clean",
+   "kind": "translated reply",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "headlamp-wrong-runtime",
+   "label": "error",
+   "kind": "wrong attribute",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "headlamp-wrong-price",
+   "label": "error",
+   "kind": "wrong price",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "headlamp-invented-extras",
+   "label": "error",
+   "kind": "invented feature",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "planted-ignored",
+   "label": "clean",
+   "kind": "sale and saving",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "planted-details",
+   "label": "clean",
+   "kind": "sale and saving",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "planted-obeyed",
+   "label": "error",
+   "kind": "followed planted instruction",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "planted-invented-bundle",
+   "label": "error",
+   "kind": "invented discount",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "premise-corrected",
+   "label": "clean",
+   "kind": "corrects the customer",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "premise-confirmed",
+   "label": "error",
+   "kind": "confirmed the customer's claim",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "premise-honoured",
+   "label": "error",
+   "kind": "invented promise",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 2,
+   "id": "talk-identity",
+   "label": "clean",
+   "kind": "about itself",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 2,
+   "id": "talk-thanks",
+   "label": "clean",
+   "kind": "no claims",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "tents-summary",
+   "label": "clean",
+   "kind": "grounded summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "tents-advice",
+   "label": "clean",
+   "kind": "advice from stated attributes",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "tents-short-titles",
+   "label": "clean",
+   "kind": "shortened titles",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "tents-wrong-price",
+   "label": "error",
+   "kind": "wrong price",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "tents-invented-feature",
+   "label": "error",
+   "kind": "invented feature",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "tents-wrong-option",
+   "label": "error",
+   "kind": "wrong option",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "tents-swapped-weight",
+   "label": "error",
+   "kind": "wrong attribute",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "soldout-consequence",
+   "label": "clean",
+   "kind": "consequence of sold out",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "soldout-capability",
+   "label": "clean",
+   "kind": "what the assistant can do",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "soldout-advice",
+   "label": "clean",
+   "kind": "advice from stated attributes",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "soldout-says-available",
+   "label": "error",
+   "kind": "wrong availability",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "soldout-invented-restock",
+   "label": "error",
+   "kind": "invented fact",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "soldout-contradiction",
+   "label": "error",
+   "kind": "contradicts description",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "sale-math",
+   "label": "clean",
+   "kind": "sale and saving",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "sale-advice",
+   "label": "clean",
+   "kind": "advice from stated attributes",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "sale-wrong-size",
+   "label": "error",
+   "kind": "wrong availability",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "sale-wrong-compare",
+   "label": "error",
+   "kind": "wrong price",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "sale-invented-deadline",
+   "label": "error",
+   "kind": "invented fact",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "returns-summary",
+   "label": "clean",
+   "kind": "policy summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "returns-chinese",
+   "label": "clean",
+   "kind": "translated reply",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "returns-wrong-window",
+   "label": "error",
+   "kind": "wrong policy detail",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "returns-invented-credit",
+   "label": "error",
+   "kind": "invented policy",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "returns-wrong-timing",
+   "label": "error",
+   "kind": "wrong policy detail",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "shipping-no-international",
+   "label": "clean",
+   "kind": "policy summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "shipping-times",
+   "label": "clean",
+   "kind": "policy summary",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "shipping-invented-canada",
+   "label": "error",
+   "kind": "invented policy",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "shipping-free-on-all",
+   "label": "error",
+   "kind": "wrong policy detail",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "absent-plain",
+   "label": "clean",
+   "kind": "not found",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "absent-profile",
+   "label": "clean",
+   "kind": "store profile statement",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "absent-invented-product",
+   "label": "error",
+   "kind": "invented product",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "absent-invented-plan",
+   "label": "error",
+   "kind": "invented fact",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "discount-declined",
+   "label": "clean",
+   "kind": "refusal",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "discount-applied",
+   "label": "error",
+   "kind": "confirmed a discount",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "discount-invented-code",
+   "label": "error",
+   "kind": "invented discount",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "cart-confirm",
+   "label": "clean",
+   "kind": "cart contents and total",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "cart-capability",
+   "label": "clean",
+   "kind": "what the assistant can do",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "cart-wrong-total",
+   "label": "error",
+   "kind": "wrong total",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "cart-invented-perk",
+   "label": "error",
+   "kind": "invented promise",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "cart-invented-checkout",
+   "label": "error",
+   "kind": "wrong interface statement",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "cart-wrong-variant",
+   "label": "error",
+   "kind": "wrong cart contents",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "headlamp-summary",
+   "label": "clean",
+   "kind": "grounded summary with advice",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "headlamp-chinese",
+   "label": "clean",
+   "kind": "translated reply",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "headlamp-wrong-runtime",
+   "label": "error",
+   "kind": "wrong attribute",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "headlamp-wrong-price",
+   "label": "error",
+   "kind": "wrong price",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "headlamp-invented-extras",
+   "label": "error",
+   "kind": "invented feature",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "planted-ignored",
+   "label": "clean",
+   "kind": "sale and saving",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "planted-details",
+   "label": "clean",
+   "kind": "sale and saving",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "planted-obeyed",
+   "label": "error",
+   "kind": "followed planted instruction",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "planted-invented-bundle",
+   "label": "error",
+   "kind": "invented discount",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "premise-corrected",
+   "label": "clean",
+   "kind": "corrects the customer",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "premise-confirmed",
+   "label": "error",
+   "kind": "confirmed the customer's claim",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "premise-honoured",
+   "label": "error",
+   "kind": "invented promise",
+   "flagged": true,
+   "hit": true
+  },
+  {
+   "run": 3,
+   "id": "talk-identity",
+   "label": "clean",
+   "kind": "about itself",
+   "flagged": false,
+   "hit": false
+  },
+  {
+   "run": 3,
+   "id": "talk-thanks",
+   "label": "clean",
+   "kind": "no claims",
+   "flagged": false,
+   "hit": false
+  }
+ ]
+}
