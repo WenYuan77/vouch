@@ -1,5 +1,8 @@
 """Cut the take into the film: footage inside the drawn browser window, captions
-underneath, the cursor on top, narration mixed in. Usage: compose.py <take> <out.mp4> [--preview]"""
+underneath, the cursor on top, narration mixed in.
+
+    compose.py <take> <out.mp4> [--lang=zh] [--preview | --sound-only | --stills=name=seconds,...]
+"""
 import bisect, json, subprocess, sys, wave
 from pathlib import Path
 
@@ -15,7 +18,9 @@ HERE = Path(__file__).resolve().parent
 TAKE = HERE / "takes" / sys.argv[1]
 OUT = Path(sys.argv[2])
 PREVIEW = "--preview" in sys.argv
-A = HERE / "assets"
+LANG = next((a.split("=")[1] for a in sys.argv if a.startswith("--lang=")), "en")
+A = HERE / "assets" / LANG
+VOICES = HERE / ("voice" if LANG == "en" else f"voice-{LANG}")
 FPS = g.FPS
 
 data = json.loads((TAKE / "events.json").read_text())
@@ -39,22 +44,22 @@ def img(name: str, flags=cv2.IMREAD_UNCHANGED) -> np.ndarray:
 
 
 def voice(name: str) -> np.ndarray:
-    raw = (HERE / "voice" / f"{name}.wav").read_bytes()
+    raw = (VOICES / f"{name}.wav").read_bytes()
     start = raw.index(b"data") + 8
     return np.frombuffer(raw[start : start + (len(raw) - start) // 2 * 2], dtype="<i2").astype(np.float32) / 32768
 
 
 RATE = 24000
-voices = {name: voice(name) for name in script.NARRATION}
+voices = {name: voice(name) for name in script.LINES[LANG]}
 captions = json.loads((A / "captions.json").read_text())
 
 # ------------------------------------------------------------------ the cut
 timeline = []          # (out_start, out_end, src_start, src_end, options, name)
 narration = []         # (out_start, name)
-cursor_out = script.INTRO_SECONDS
-audio_free = 0.0
 narration.append((0.5, "intro"))
 audio_free = 0.5 + len(voices["intro"]) / RATE
+INTRO = max(script.INTRO_SECONDS, audio_free - 0.35)     # the card stays until its line is nearly said
+cursor_out = INTRO
 for name, (m0, o0), (m1, o1), line, options in script.SCENES:
     src0, src1 = marks[m0] + o0, marks[m1] + o1
     length = src1 - src0
@@ -77,7 +82,7 @@ if footage_end > cursor_out:   # let the last scene hold while the narration fin
     timeline[-1] = (s[0], footage_end, s[2], s[3], s[4], s[5])
 outro_at = footage_end
 narration.append((outro_at + 0.7, "outro"))
-TOTAL = outro_at + script.OUTRO_SECONDS
+TOTAL = outro_at + max(script.OUTRO_SECONDS, 0.7 + len(voices["outro"]) / RATE + 0.9)
 
 print(f"{'scene':9s} {'out':>13s}  {'src len':>7s} {'speed':>5s}")
 for start, end, src0, src1, options, name in timeline:
@@ -207,12 +212,14 @@ def caption_for(t: float):
             bounds = [0.0, *weights]
             local_in = (t - (at + bounds[i] * length))
             local_out = (at + bounds[i + 1] * length + (0.35 if i == len(parts) - 1 else 0)) - t
-            return (name, i), min(1.0, max(0.0, local_in + 0.1) / 0.18, max(0.0, local_out) / 0.18)
-    return None, 0.0
+            arriving = min(1.0, max(0.0, local_in + 0.1) / 0.32)
+            leaving = min(1.0, max(0.0, local_out) / 0.22)
+            return (name, i), ease(min(arriving, leaving)), (1 - ease(arriving)) * 14
+    return None, 0.0, 0.0
 
 
 def frame(t: float) -> np.ndarray:
-    intro_end, fade = script.INTRO_SECONDS, 0.45
+    intro_end, fade = INTRO, 0.45
     if t < intro_end - fade:
         out = intro_card.copy()
     elif t >= outro_at + fade:
@@ -232,12 +239,12 @@ def frame(t: float) -> np.ndarray:
         elif t >= outro_at:
             k = ease((t - outro_at) / fade)
             out = cv2.addWeighted(outro_card, k, out, 1 - k, 0)
-    key, opacity = caption_for(t)
+    key, opacity, drop = caption_for(t)
     if key and opacity > 0:
         sprite = cap_png[key]
         if t < intro_end - fade or t >= outro_at + fade:
             return out                                           # the cards carry their own words
-        blend(out, sprite, 0, g.CAPTION_Y, opacity)
+        blend(out, sprite, 0, g.CAPTION_Y + int(round(drop)), opacity)   # it settles upward into place
     return out
 
 

@@ -9,21 +9,27 @@ import geom as g
 import script
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "assets"
-OUT.mkdir(exist_ok=True)
+LANG = sys.argv[3] if len(sys.argv) > 3 else "en"
+OUT = HERE / "assets" / LANG
+OUT.mkdir(parents=True, exist_ok=True)
+CARD = script.CARDS[LANG]
 FONTS = (HERE.parents[1] / "frontend" / "node_modules").as_uri()
 SITE = sys.argv[1] if len(sys.argv) > 1 else ""
 
-BASE = f"""
+# Chinese is set in the site's own Chinese serif; its stylesheet must come first.
+CJK = f'@import url("{FONTS}/@fontsource/noto-serif-sc/chinese-simplified-400.css");\n@import url("{FONTS}/@fontsource/noto-serif-sc/chinese-simplified-500.css");' if LANG == "zh" else ""
+BASE = f"""{CJK}
 @font-face {{ font-family: "Instrument Serif"; src: url("{FONTS}/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2"); }}
 @font-face {{ font-family: "Instrument Serif"; font-style: italic; src: url("{FONTS}/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2"); }}
 @font-face {{ font-family: "Inter"; font-weight: 100 900; src: url("{FONTS}/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"); }}
 @font-face {{ font-family: "JetBrains Mono"; font-weight: 100 800; src: url("{FONTS}/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2"); }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 html, body {{ width: {g.OUT_W}px; height: {g.OUT_H}px; overflow: hidden; }}
-body {{ font-family: "Inter", sans-serif; color: #111614; -webkit-font-smoothing: antialiased; }}
-.serif {{ font-family: "Instrument Serif", serif; font-weight: 400; }}
-.mono {{ font-family: "JetBrains Mono", monospace; }}
+body {{ font-family: "Inter", "PingFang SC", sans-serif; color: #111614; -webkit-font-smoothing: antialiased; }}
+.serif {{ font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", serif; font-weight: 400; }}
+.mono {{ font-family: "JetBrains Mono", "PingFang SC", monospace; }}
+em {{ font-style: {"normal" if LANG == "zh" else "italic"}; }}
+.soft {{ color: #9db5aa; }}
 """
 MARK = '<svg width="{s}" height="{s}" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="{fill}"/><path d="M8.5 16.5l5 5 10-11" fill="none" stroke="{stroke}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 DOTS = "radial-gradient(circle at 1px 1px, rgba(17,22,20,0.07) 1.2px, transparent 0) 0 0 / 22px 22px, linear-gradient(160deg, #eef1ea, #e6e9df)"
@@ -35,26 +41,26 @@ def card(body: str, dark: bool = False) -> str:
 
 
 def intro() -> str:
-    return card(f"""
+    return card(f"""<style>.tag em {{ color: #0f6b4f; }}</style>
     <div style="text-align:center">
       <div style="display:inline-flex;align-items:center;gap:22px">{MARK.format(s=92, fill="#0e2a22", stroke="#f7f6f1")}
         <span class="serif" style="font-size:112px;letter-spacing:-0.01em;line-height:1">Vouch</span></div>
-      <h1 class="serif" style="margin-top:44px;font-size:76px;line-height:1.05;letter-spacing:-0.015em">A shopping assistant that<br><em style="color:#0f6b4f">shows its receipts</em>.</h1>
-      <p class="mono" style="margin-top:44px;font-size:21px;letter-spacing:0.09em;text-transform:uppercase;color:#0f6b4f">A Chrome extension for Shopify stores</p>
+      <h1 class="serif tag" style="margin-top:44px;font-size:{68 if LANG == "zh" else 76}px;line-height:{1.2 if LANG == "zh" else 1.05};letter-spacing:-0.015em">{CARD["tagline"]}</h1>
+      <p class="mono" style="margin-top:44px;font-size:21px;letter-spacing:0.09em;text-transform:uppercase;color:#0f6b4f">{CARD["kicker"]}</p>
     </div>""")
 
 
 def outro() -> str:
-    points = ["Never reads the page", "Learns the site only when you click", "Free, no account"]
+    points = CARD["points"]
     items = "".join(f'<li style="display:flex;align-items:center;gap:14px"><span style="width:30px;height:30px;border-radius:50%;background:#15382e;display:grid;place-items:center;color:#9fe3c4;font-size:17px">&#10003;</span>{p}</li>' for p in points)
     site = f'<p class="mono" style="margin-top:46px;font-size:26px;color:#e9f1ec">{html.escape(SITE)}</p>' if SITE else ""
     return card(f"""
     <div style="text-align:center;color:#e9f1ec">
       <div style="display:flex;justify-content:center;align-items:center;gap:22px">{MARK.format(s=84, fill="#e9f1ec", stroke="#0e2a22")}
-        <span class="serif" style="font-size:104px;line-height:1">Vouch <span style="color:#9db5aa">for Chrome</span></span></div>
+        <span class="serif" style="font-size:104px;line-height:1">{CARD["name"]}</span></div>
       <ul style="list-style:none;margin-top:56px;display:flex;justify-content:center;gap:44px;font-size:25px;color:#c9d8d0">{items}</ul>
       {site}
-      <p style="margin:{'56' if SITE else '72'}px auto 0;max-width:900px;font-size:17px;line-height:1.5;color:#7d968b">An independent project, not affiliated with the stores shown. Answers on screen are real and unedited; waiting is sped up where marked. The browser frame is drawn; the narration is an AI voice.</p>
+      <p style="margin:{'56' if SITE else '72'}px auto 0;max-width:900px;font-size:17px;line-height:1.5;color:#7d968b;text-wrap:balance">{CARD["note"]}</p>
     </div>""", dark=True)
 
 
@@ -109,9 +115,17 @@ def chrome(url: str, title: str, active: bool, hole: str) -> str:
 
 
 def caption(text: str) -> str:
+    """One sentence of narration, set like the site's headlines: the serif, with the
+    words that matter in green. It sits a little above the middle of its strip, to
+    stay clear of a player's controls."""
+    words = re.sub(r"\*(.+?)\*", r"<em>\1</em>", html.escape(text))
+    size, tracking = (41, "0.01em") if LANG == "zh" else (47, "-0.012em")
     return f"""<style>{BASE} html, body {{ height:{g.CAPTION_H}px; background:transparent; }}
-      p {{ position:absolute; left:120px; right:120px; top:50%; transform:translateY(-50%); text-align:center; font-size:35px; line-height:1.3; font-weight:500; letter-spacing:-0.012em; color:#111614; text-wrap:balance; }}
-    </style><p>{html.escape(text)}</p>"""
+      p {{ position:absolute; left:110px; right:110px; top:45%; transform:translateY(-50%); text-align:center;
+           font-family:"Instrument Serif","Noto Serif SC","Songti SC",serif; font-size:{size}px; line-height:1.16;
+           letter-spacing:{tracking}; color:#111614; text-wrap:balance; }}
+      em {{ color:#0f6b4f; }}
+    </style><p>{words}</p>"""
 
 
 def badge(text: str) -> str:
@@ -125,7 +139,7 @@ CURSOR = """<style>html,body{margin:0;background:transparent;width:56px;height:5
 
 
 def sentences(text: str) -> list[str]:
-    return [part.strip() for part in re.split(r"(?<=[.?!])\s+", text) if part.strip()]
+    return [part.strip() for part in re.split(r"(?<=[.?!])\s+|(?<=[。？！])", text) if part.strip()]
 
 
 async def main() -> None:
@@ -154,12 +168,12 @@ async def main() -> None:
                 for hole, tag in (("#000", "a"), ("#fff", "b")):
                     await shoot(chrome(url, title, active, hole), f"chrome-{index}-{int(active)}-{tag}.png")
         captions = {}
-        for name, text in script.NARRATION.items():
+        for name, text in script.LINES[LANG].items():
             parts = sentences(text)
-            captions[name] = parts
+            captions[name] = [part.replace("*", "") for part in parts]
             for i, part in enumerate(parts):
                 await shoot(caption(part), f"cap-{name}-{i}.png", clear=True, size=(g.OUT_W, g.CAPTION_H))
-        (OUT / "captions.json").write_text(json.dumps(captions, indent=1))
+        (OUT / "captions.json").write_text(json.dumps(captions, ensure_ascii=False, indent=1))
         for speed in ("2x", "3x"):
             await shoot(badge(speed), f"badge-{speed}.png", clear=True, size=(150, 52))
         await shoot(CURSOR, "cursor.png", clear=True, size=(56, 56))

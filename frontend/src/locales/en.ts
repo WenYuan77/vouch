@@ -26,6 +26,12 @@ export const en = {
 
   film: {
     play: "Play the demo",
+    pause: "Pause",
+    seek: "Position in the film",
+    mute: "Mute",
+    unmute: "Unmute",
+    full: "Full screen",
+    exitFull: "Leave full screen",
     caption: "Vouch on real stores. One and a half minutes, with sound.",
   },
 
@@ -442,8 +448,8 @@ export const en = {
       "React, TypeScript, hand-written CSS",
     ],
     sibling: "The same assistant under attack",
-    siblingBody: "Break Scout is the red-team side of this project: try to talk a shopping agent into a discount it should not give.",
-    siblingCta: "Open Break Scout",
+    siblingBody: "Break Scout is the red-team side of this project: an arena where visitors try to talk a shopping agent into a discount it should not give, with a judge scoring every reply. Its code is on GitHub.",
+    siblingCta: "Break Scout on GitHub",
     source: "Source on GitHub",
   },
 

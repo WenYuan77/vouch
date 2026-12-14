@@ -726,14 +726,132 @@
 .film {
   min-width: 0;
 }
+.film__shell {
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+}
 .film__frame {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid var(--line);
   background: var(--forest);
-  box-shadow: var(--shadow-lg);
+}
+.film__frame video {
+  cursor: pointer;
+}
+
+/* The film's own controls, under the picture so they never cover its captions. */
+.film__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.film__btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: inherit;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+.film__btn:hover {
+  background: var(--bg-2);
+  color: var(--ink);
+}
+.film__seek {
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+  margin: 0 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.film__seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--green) var(--played, 0%), var(--line) var(--played, 0%));
+}
+.film__seek::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.film__seek::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--green);
+}
+.film__seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px var(--card);
+}
+.film__seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+}
+.film__time {
+  flex: none;
+  margin-right: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+/* Full screen: the picture takes all the room there is, whole, and the controls
+   keep their own strip beneath it. */
+.film__shell:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  background: #0b0f0d;
+}
+.film__shell:fullscreen .film__frame {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  background: #0b0f0d;
+}
+.film__shell:fullscreen .film__frame video {
+  background: #0b0f0d;
+}
+.film__shell:fullscreen .film__bar {
+  padding: 10px 18px 14px;
+  border-top-color: rgba(255, 255, 255, 0.08);
+  color: #c9d8d0;
+}
+.film__shell:fullscreen .film__btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.film__shell:fullscreen .film__time {
+  color: #9db5aa;
+}
+.film__shell:fullscreen .film__seek::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #9fe3c4 var(--played, 0%), rgba(255, 255, 255, 0.18) var(--played, 0%));
+}
+.film__shell:fullscreen .film__seek::-webkit-slider-thumb {
+  background: #9fe3c4;
+  box-shadow: none;
 }
 .film__frame video,
 .film__poster,

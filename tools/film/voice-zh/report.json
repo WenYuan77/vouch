@@ -1,0 +1,93 @@
+{
+ "intro": {
+  "seconds": 5.8,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "这是Vouch,一个有凭有据的AI导购。",
+  "closeness": 1.0
+ },
+ "browse": {
+  "seconds": 4.95,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "你在逛一家店,看中了一件衬衫,想问个问题。",
+  "closeness": 1.0
+ },
+ "click": {
+  "seconds": 2.7,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "点一下Vouch图标。",
+  "closeness": 1.0
+ },
+ "build": {
+  "seconds": 8.7,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "一家店第一次被打开时,Vouch会读取它公开的商品目录,这一次用了十七秒。",
+  "closeness": 1.0
+ },
+ "ready": {
+  "seconds": 4.0,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "他已经知道你正在看哪件商品。",
+  "closeness": 0.923
+ },
+ "ask": {
+  "seconds": 3.95,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "接下来,像在店里问店员那样问就行。",
+  "closeness": 1.0
+ },
+ "answer": {
+  "seconds": 4.8,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "回答的内容来自这家店自己的商品目录和政策。",
+  "closeness": 1.0
+ },
+ "receipt": {
+  "seconds": 10.9,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "而且,附带一张小票,回答里的每一条事实,在你看到之前都和店铺的数据核对过,每一条都标明了出处。",
+  "closeness": 1.0
+ },
+ "other": {
+  "seconds": 5.45,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "换一家Shopify店铺,它同样能用,店铺那边什么都不用装。",
+  "closeness": 1.0
+ },
+ "again": {
+  "seconds": 5.5,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "到了另一个网站,vouched什么也看不到,直到你再点一次。",
+  "closeness": 0.962
+ },
+ "harder": {
+  "seconds": 2.65,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "现在,问个难一点的。",
+  "closeness": 1.0
+ },
+ "caught": {
+  "seconds": 10.55,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "这一次,初稿说的比商品目录能证明的更多。核对环节发现了,这条说法在回答发出之前就被删掉了。",
+  "closeness": 1.0
+ },
+ "outro": {
+  "seconds": 6.7,
+  "rate": 24000,
+  "channels": 1,
+  "heard": "Vouch Chrome插件,它从不读取网页,只读店铺公开的商品目录。",
+  "closeness": 1.0
+ }
+}

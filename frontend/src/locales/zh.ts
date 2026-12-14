@@ -28,7 +28,13 @@ export const zh: Copy = {
 
   film: {
     play: "播放演示",
-    caption: "Vouch 在真实店铺里的样子。一分半钟，有声音（英文解说）。",
+    pause: "暂停",
+    seek: "播放进度",
+    mute: "静音",
+    unmute: "取消静音",
+    full: "全屏",
+    exitFull: "退出全屏",
+    caption: "Vouch 在真实店铺里的样子。一分半钟，中文解说。",
   },
 
   use: {
@@ -437,8 +443,8 @@ export const zh: Copy = {
       "React、TypeScript、手写 CSS",
     ],
     sibling: "同一个导购，换成被攻击的一方",
-    siblingBody: "Break Scout 是这个项目的红队部分：试着说服一个导购 AI 给出它不该给的折扣。",
-    siblingCta: "打开 Break Scout",
+    siblingBody: "Break Scout 是这个项目的红队部分：一个擂台，访客想办法说服导购 AI 给出它不该给的折扣，每条回答都有评审打分。代码在 GitHub 上。",
+    siblingCta: "在 GitHub 上查看 Break Scout",
     source: "GitHub 源码",
   },
 

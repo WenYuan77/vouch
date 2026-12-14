@@ -28,7 +28,7 @@ backend/evals/results/*-20*.json
 # Film: raw takes and rendered pieces (large, and re-creatable)
 /tools/film/takes/
 /tools/film/assets/
-/tools/film/preview/
+/tools/film/preview*/
 /tools/film/stills/
 /tools/film/*.mp4
 /tools/film/*.wav
