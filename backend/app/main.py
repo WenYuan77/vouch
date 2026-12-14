@@ -166,7 +166,13 @@ def create_app(
         # a change to the fixture or to the normaliser shows up immediately.
         demo = load_demo_store()
         demo_index = StoreIndex(demo, embedder)
-        matrix = embedder.embed(demo_index.documents())
+        saved = await database.load_store(demo.slug)
+        if saved and saved["store"] == demo and saved["matrix"] is not None:
+            # Same fixture as last time: keep its vectors, so that starting up does
+            # not wait on the embedding model. The model is warmed below instead.
+            matrix = saved["matrix"]
+        else:
+            matrix = embedder.embed(demo_index.documents())
         await stores.put(demo, matrix, fallback_starters(demo_index), keep=settings.max_stores)
 
         app.state.settings = settings
@@ -207,10 +213,14 @@ def create_app(
                 await asyncio.sleep(6 * 3600)
 
         sweeper = asyncio.create_task(forget())
+        # Load the embedding model off the request path, so the first question
+        # after a restart does not pay for it.
+        warm = asyncio.create_task(asyncio.to_thread(embedder.embed, ["warm up"]))
         try:
             yield
         finally:
             sweeper.cancel()
+            warm.cancel()
             await database.close()
             await checkpoint_db.close()
 
