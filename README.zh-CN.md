@@ -4,9 +4,11 @@
 
 **一个有凭有据的 AI 导购。** Vouch 是一个 Chrome 插件。逛到一家 Shopify 店铺时点一下它的图标，就可以像问一位靠谱的店员那样提问：哪一款适合我、我的尺码还有没有货、不合适能不能退。回答里的每一条事实，都会先和这家店自己的商品目录核对，再发给你；每条回答都附一张“小票”，列出核对了哪些内容、依据来自哪里。
 
-[![演示视频：Vouch 在一家真实店铺里回答问题](frontend/public/media/vouch-demo-poster.jpg)](frontend/public/media/vouch-demo.mp4)
+**在线地址：[getvouch.fly.dev](https://getvouch.fly.dev)**。可以看演示视频、直接在网页里试一家店铺，或者下载插件。
 
-*90 秒的演示视频，有声音（英文解说），在两家真实店铺里拍摄。[它是怎么做出来的](#演示视频)，以及其中哪些部分不是真的。*
+[![演示视频：Vouch 在一家真实店铺里回答问题](frontend/public/media/vouch-demo-poster.jpg)](https://getvouch.fly.dev)
+
+*90 秒的演示视频，有声音（英文解说），在两家真实店铺里拍摄，在网站首页播放。[它是怎么做出来的](#演示视频)，以及其中哪些部分不是真的。*
 
 语言模型单独工作时，会很自然地编出一个价格、一种颜色，或者一个退货期限。对店铺来说，这正是“好用的导购”和“麻烦的来源”之间的区别。Vouch 是一个小而完整的例子，演示其中最难做对的部分：草稿没通过核对之前，导购不许开口；以及，核对本身做得好不好，要能量出来。
 
@@ -59,7 +61,7 @@ VITE_API_BASE=http://127.0.0.1:8010 npm run build:extension    # 输出到 ../di
 
 然后打开 `chrome://extensions`，打开“开发者模式”，点击“加载已解压的扩展程序”，选择 `dist-extension`。需要电脑上的 Chrome 116 或更高版本。
 
-Vouch 还没有上架 Chrome 应用商店。`tools/package-extension.sh https://你的站点` 会打出商店需要的 zip；[`store/`](store/) 里是上架文案、截图，以及商店隐私问卷的答案。
+Vouch 还没有上架 Chrome 应用商店。在那之前，[浏览器插件页面](https://getvouch.fly.dev/extension)提供可下载的构建，加载方式相同。`tools/package-extension.sh https://你的站点` 会打出商店需要的 zip；[`store/`](store/) 里是上架文案、截图，以及商店隐私问卷的答案。
 
 这一版有两件事是故意不做的：
 
@@ -140,7 +142,7 @@ flowchart LR
 - 访客 IP 地址的一段加盐哈希（截短后的）和对话存在一起，用于限制请求频率，也和对话一起清除。IP 地址本身不保存，部署后的服务器也不写访问日志。
 - 没有账户，没有 Cookie，没有统计分析。模型提供方会收到消息内容和店铺目录的片段。
 
-网站的[隐私页](frontend/src/locales/zh.ts)用大白话说了同样的内容；其中依赖 Chrome 的那部分，由上面的插件检查脚本验证。
+网站的[隐私页](https://getvouch.fly.dev/privacy)用大白话说了同样的内容；其中依赖 Chrome 的那部分，由上面的插件检查脚本验证。
 
 ## 它做不到的事
 
@@ -177,7 +179,7 @@ uv run pytest                   # 148 个测试，不需要联网，也不需要
 uv run ruff check .
 ```
 
-`fly.toml` 和 `Dockerfile` 可以把它部署成一台带小容量存储卷的机器，命令写在 `fly.toml` 开头。镜像构建时还会按站点地址（`fly.toml` 里的 `VOUCH_SITE_URL`）构建插件，并在“浏览器插件”页面提供下载。我没能在自己的电脑上构建这个镜像，所以在第一次部署之前，请把 `Dockerfile` 当作未经验证。
+`fly.toml` 和 `Dockerfile` 可以把它部署成一台带小容量存储卷的机器，命令写在 `fly.toml` 开头。镜像构建时还会按站点地址（`fly.toml` 里的 `VOUCH_SITE_URL`）构建插件，并在“浏览器插件”页面提供下载。
 
 ## 演示视频
 

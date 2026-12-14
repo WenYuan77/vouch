@@ -4,9 +4,11 @@ English · [简体中文](README.zh-CN.md)
 
 **A shopping assistant that shows its receipts.** Vouch is a Chrome extension. On a Shopify store, click its icon and ask what you would ask a good shop assistant: which one suits me, is my size in stock, can I send it back. Every fact in the answer is checked against the store's own catalog before you see it, and each reply comes with a receipt that lists what was checked and where it came from.
 
-[![The demo film: Vouch answering on a real store](frontend/public/media/vouch-demo-poster.jpg)](frontend/public/media/vouch-demo.mp4)
+**Live at [getvouch.fly.dev](https://getvouch.fly.dev)**: watch the film, try a store in the page, or download the extension.
 
-*A 90-second demo with sound, filmed on two real stores. [How it was made](#the-demo-film), and what in it is not real.*
+[![The demo film: Vouch answering on a real store](frontend/public/media/vouch-demo-poster.jpg)](https://getvouch.fly.dev)
+
+*A 90-second demo with sound, filmed on two real stores. It plays on the site's first page. [How it was made](#the-demo-film), and what in it is not real.*
 
 A language model on its own will happily invent a price, a colour or a returns window. For a store, that is the difference between a helpful assistant and a liability. Vouch is a small, complete example of the part that is hard to get right: an agent that is not allowed to speak until its draft has been checked, and a way of measuring how good the checking is.
 
@@ -59,7 +61,7 @@ VITE_API_BASE=http://127.0.0.1:8010 npm run build:extension    # writes ../dist-
 
 Then open `chrome://extensions`, switch on Developer mode, click "Load unpacked" and choose `dist-extension`. It needs Chrome 116 or later on a computer.
 
-Vouch is not on the Chrome Web Store yet. `tools/package-extension.sh https://your-site` builds the zip the store takes, and [`store/`](store/) holds the listing text, the screenshots and the answers to the store's privacy questions.
+Vouch is not on the Chrome Web Store yet. Until it is, the [Extension page](https://getvouch.fly.dev/extension) offers a build to download and load the same way. `tools/package-extension.sh https://your-site` builds the zip the store takes, and [`store/`](store/) holds the listing text, the screenshots and the answers to the store's privacy questions.
 
 Two things were left out of this version on purpose:
 
@@ -140,7 +142,7 @@ The server fetches a URL supplied by an anonymous visitor, so the fetcher treats
 - A shortened, salted hash of the visitor's IP address is kept beside the conversation for rate limits, and erased with it. The address itself is not stored, and the deployed server writes no access log.
 - No accounts, no cookies, no analytics. The model provider receives the messages and excerpts of the store's catalog.
 
-The site's [privacy page](frontend/src/locales/en.ts) says the same in plain words, and the extension's check above covers the part that depends on Chrome.
+The site's [privacy page](https://getvouch.fly.dev/privacy) says the same in plain words, and the extension's check above covers the part that depends on Chrome.
 
 ## What it does not do
 
@@ -177,7 +179,7 @@ uv run pytest                   # 148 tests, no network and no model needed
 uv run ruff check .
 ```
 
-`fly.toml` and the `Dockerfile` deploy it as a single machine with a small volume; the commands are at the top of `fly.toml`. The image also builds the extension against the site's address (`VOUCH_SITE_URL` in `fly.toml`) and offers it as a download on the Extension page. I have not been able to build the image on my own machine, so treat the `Dockerfile` as untested until a first deploy.
+`fly.toml` and the `Dockerfile` deploy it as a single machine with a small volume; the commands are at the top of `fly.toml`. The image also builds the extension against the site's address (`VOUCH_SITE_URL` in `fly.toml`) and offers it as a download on the Extension page.
 
 ## The demo film
 

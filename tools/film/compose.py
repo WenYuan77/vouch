@@ -10,7 +10,7 @@ import numpy as np
 import geom as g
 import script
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
 TAKE = HERE / "takes" / sys.argv[1]
 OUT = Path(sys.argv[2])
 PREVIEW = "--preview" in sys.argv

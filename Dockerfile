@@ -14,7 +14,7 @@ COPY extension/ /extension/
 ARG VOUCH_SITE_URL=""
 # The Chrome Web Store listing, once there is one: the site then links to it.
 ARG VOUCH_CHROME_STORE_URL=""
-RUN VITE_CHROME_STORE_URL="$VOUCH_CHROME_STORE_URL" npm run build
+RUN VITE_CHROME_STORE_URL="$VOUCH_CHROME_STORE_URL" VITE_SITE_URL="$VOUCH_SITE_URL" npm run build
 RUN mkdir -p /dist-extension && \
     if [ -n "$VOUCH_SITE_URL" ]; then VITE_API_BASE="$VOUCH_SITE_URL" npm run build:extension; fi
 

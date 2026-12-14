@@ -1,11 +1,11 @@
 # Chrome 应用商店上架材料
 
-这份文件是上架时照着填的清单。凡是写着 `<站点地址>` 的地方，换成网站部署后的地址（例如 `https://getvouch.fly.dev`）。
+这份文件是上架时照着填的清单。网站地址是 `https://getvouch.fly.dev`。
 
 ## 上架前要有的三样东西
 
-1. **网站已经公开上线。** 插件要连它，商店也要求填一个能打开的隐私政策网址（`<站点地址>/privacy`）。
-2. **用这个地址打出来的 zip。** 在项目根目录运行 `tools/package-extension.sh <站点地址>`，得到 `dist/vouch-extension-0.1.0.zip`。
+1. **网站已经公开上线。** 插件要连它，商店也要求填一个能打开的隐私政策网址（`https://getvouch.fly.dev/privacy`）。
+2. **用这个地址打出来的 zip。** 在项目根目录运行 `tools/package-extension.sh https://getvouch.fly.dev`，得到 `dist/vouch-extension-0.1.0.zip`。
 3. **Chrome 应用商店开发者账号。** 用你自己的 Google 账号在 chrome.google.com/webstore/devconsole 注册，一次性付 5 美元。这一步只能你本人做。
 
 ## 上传步骤
@@ -115,7 +115,7 @@ Vouch 是独立项目，与 Shopify 及它能读取的店铺均无关联，也�
 | 字段 | 填写 |
 |---|---|
 | Official URL | 不填（需要先在 Google Search Console 验证域名） |
-| Homepage URL | `<站点地址>` |
+| Homepage URL | `https://getvouch.fly.dev` |
 | Support URL | `https://github.com/WenYuan77/vouch/issues` |
 | Mature content | No |
 
@@ -163,7 +163,7 @@ When the user clicks the toolbar icon, Vouch needs the address of that one tab t
 - 不把用户数据用于与扩展单一用途无关的目的。
 - 不把用户数据用于判断信用或放贷。
 
-**Privacy policy URL**：`<站点地址>/privacy`
+**Privacy policy URL**：`https://getvouch.fly.dev/privacy`
 
 ## Distribution
 
@@ -189,5 +189,5 @@ Navigating to a different website makes the panel say it has lost sight of the t
 ## 上架后可能被问到的问题
 
 - **“为什么要 activeTab？”** 用上面的权限说明回答即可。
-- **“隐私政策里没有提到某类数据。”** 对照 `<站点地址>/privacy` 和上面的 Data usage 表，两边必须一致。改了一边，另一边也要改。
+- **“隐私政策里没有提到某类数据。”** 对照 `https://getvouch.fly.dev/privacy` 和上面的 Data usage 表，两边必须一致。改了一边，另一边也要改。
 - **名称里的 “Shopify”。** 现在只在描述里以“适用于 Shopify 店铺”的方式出现，并带有无关联声明，这是商店允许的描述性用法。不要把 Shopify 放进扩展名称。

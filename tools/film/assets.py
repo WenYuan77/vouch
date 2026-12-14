@@ -8,17 +8,17 @@ from playwright.async_api import async_playwright
 import geom as g
 import script
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
 OUT = HERE / "assets"
 OUT.mkdir(exist_ok=True)
-FONTS = HERE.parents[1] / "frontend" / "node_modules"
+FONTS = (HERE.parents[1] / "frontend" / "node_modules").as_uri()
 SITE = sys.argv[1] if len(sys.argv) > 1 else ""
 
 BASE = f"""
-@font-face {{ font-family: "Instrument Serif"; src: url("file://{FONTS}/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2"); }}
-@font-face {{ font-family: "Instrument Serif"; font-style: italic; src: url("file://{FONTS}/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2"); }}
-@font-face {{ font-family: "Inter"; font-weight: 100 900; src: url("file://{FONTS}/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"); }}
-@font-face {{ font-family: "JetBrains Mono"; font-weight: 100 800; src: url("file://{FONTS}/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2"); }}
+@font-face {{ font-family: "Instrument Serif"; src: url("{FONTS}/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2"); }}
+@font-face {{ font-family: "Instrument Serif"; font-style: italic; src: url("{FONTS}/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2"); }}
+@font-face {{ font-family: "Inter"; font-weight: 100 900; src: url("{FONTS}/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"); }}
+@font-face {{ font-family: "JetBrains Mono"; font-weight: 100 800; src: url("{FONTS}/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2"); }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 html, body {{ width: {g.OUT_W}px; height: {g.OUT_H}px; overflow: hidden; }}
 body {{ font-family: "Inter", sans-serif; color: #111614; -webkit-font-smoothing: antialiased; }}
@@ -138,7 +138,10 @@ async def main() -> None:
         async def shoot(markup: str, name: str, clear: bool = False, size: tuple[int, int] | None = None) -> None:
             if size:
                 await page.set_viewport_size({"width": size[0], "height": size[1]})
-            await page.set_content(markup)
+            # Loaded from a file, not set_content: a blank page may not read local fonts.
+            sheet = OUT / ".page.html"
+            sheet.write_text(f"<!doctype html><meta charset=utf-8>{markup}")
+            await page.goto(sheet.as_uri(), wait_until="load")
             await page.evaluate("document.fonts.ready")
             await page.screenshot(path=str(OUT / name), omit_background=clear)
             if size:

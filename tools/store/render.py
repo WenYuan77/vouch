@@ -1,5 +1,5 @@
 """Draws the Chrome Web Store images: five 1280x800 screenshots, the 440x280 tile
-and the 1400x560 marquee. The browser shots inside them are stills cut from the
+and the 1400x560 marquee, plus the picture shown when the site is shared. The browser shots inside them are stills cut from the
 demo film's take (tools/film/compose.py --stills=...), so they show real answers.
 
     uv run --with playwright --with pillow python tools/store/render.py
@@ -103,6 +103,25 @@ def marquee() -> str:
     </div>"""
 
 
+def share() -> str:
+    """The picture a link to the site shows when it is posted, 1200x630."""
+    return f"""<style>{BASE} body {{ width: 1200px; height: 630px; background: #0e2a22; }}</style>
+    <div class="dark" style="display:grid;grid-template-columns:520px 1fr;height:630px;align-items:center">
+      <div style="padding-left:68px">
+        <div style="display:flex;align-items:center;gap:14px">{MARK.format(s=46, fill="#e9f1ec", stroke="#0e2a22")}
+          <span class="serif" style="font-size:56px;line-height:1;color:#e9f1ec">Vouch</span></div>
+        <h1 class="serif" style="margin-top:36px;font-size:58px;line-height:1.04;letter-spacing:-0.015em;color:#e9f1ec">A shopping assistant that <em style="white-space:nowrap">shows its receipts</em>.</h1>
+        <p style="margin-top:24px;font-size:20px;line-height:1.45;color:#9db5aa;max-width:400px">A Chrome extension for Shopify stores. Every fact in an answer is checked against the store's catalog first.</p>
+      </div>
+      <div style="position:relative;height:630px;overflow:hidden">
+        <img src="{(STILLS / 'receipt.png').as_uri()}" style="position:absolute;right:40px;top:62px;width:1230px;border-radius:12px;box-shadow:0 30px 70px -20px rgba(0,0,0,0.6)">
+        <div style="position:absolute;inset:0 auto 0 0;width:130px;background:linear-gradient(90deg,#0e2a22 8%,rgba(14,42,34,0))"></div>
+      </div>
+    </div>"""
+
+
+SHARE = ROOT / "frontend" / "public" / "media" / "share.png"
+
 PAGES = [
     ("screenshot-1-answer.png", (1280, 800), shot("Ask the store. Get an answer<br>you can <em>check</em>.", "answer.png", "On any Shopify store")),
     ("screenshot-2-receipt.png", (1280, 800), shot("Every answer comes with a <em>receipt</em>:<br>each fact, and where it came from.", "receipt.png", "Checked before you see it")),
@@ -111,6 +130,7 @@ PAGES = [
     ("screenshot-5-privacy.png", (1280, 800), promise()),
     ("promo-small-440x280.png", (440, 280), tile()),
     ("promo-marquee-1400x560.png", (1400, 560), marquee()),
+    (SHARE, (1200, 630), share()),
 ]
 
 
@@ -125,11 +145,12 @@ async def main() -> None:
             sheet.write_text(f"<!doctype html><meta charset=utf-8>{markup}")
             await page.goto(sheet.as_uri(), wait_until="load")
             await page.evaluate("document.fonts.ready")
-            await page.screenshot(path=str(OUT / name))
+            target = OUT / name  # an absolute path, as the share picture has, stands as it is
+            await page.screenshot(path=str(target))
             await page.close()
             # The store rejects images with an alpha channel.
-            Image.open(OUT / name).convert("RGB").save(OUT / name, optimize=True)
-            print(name, Image.open(OUT / name).size, Image.open(OUT / name).mode)
+            Image.open(target).convert("RGB").save(target, optimize=True)
+            print(target.name, Image.open(target).size, Image.open(target).mode)
         await browser.close()
     (OUT / ".page.html").unlink()
 
