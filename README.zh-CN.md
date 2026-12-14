@@ -219,7 +219,7 @@ uv run ruff check .
 
 ## 相关项目
 
-[Break Scout](https://github.com/WenYuan77/break-scout) 是同一个想法的对抗面：一个公开的擂台，访客想办法说服导购给出不该给的折扣，每条回答都由一个 LLM 评审打分。
+[Break Scout](https://github.com/WenYuan77/break-scout) 是同一个想法的对抗面：一个擂台，访客想办法说服导购给出不该给的折扣，每条回答都由一个 LLM 评审打分。它的在线演示已下线，可以在本地运行。
 
 ---
 

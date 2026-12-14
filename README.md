@@ -219,7 +219,7 @@ Built with Python, FastAPI, LangGraph, SQLite, rank-bm25 and fastembed on the se
 
 ## Related
 
-[Break Scout](https://github.com/WenYuan77/break-scout) is the adversarial side of the same idea: a public arena where visitors try to talk a shopping agent into a discount it should not give, with an LLM judge scoring every reply.
+[Break Scout](https://github.com/WenYuan77/break-scout) is the adversarial side of the same idea: an arena where visitors try to talk a shopping agent into a discount it should not give, with an LLM judge scoring every reply. Its hosted demo is retired; it runs locally.
 
 ---
 
